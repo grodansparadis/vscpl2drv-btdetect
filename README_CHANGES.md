@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v26.12.2 - 2026-12-17
+
 The driver is rewritten for Bluetooth LE. The old Windows-only driver for classic Bluetooth (wxWidgets) is gone.
 
 - Scans for Bluetooth LE advertisements on Linux (BlueZ over D-Bus), Windows (WinRT advertisement watcher) and macOS (CoreBluetooth), with only what each system has
@@ -16,3 +18,4 @@ The driver is rewritten for Bluetooth LE. The old Windows-only driver for classi
 - Linux: discovery is restarted every cycle so devices with a steady signal are heard again; service and manufacturer data count as advertisements (BTHome sensors); adapters without LE are reported
 - JSON configuration, CMake build, packages for Linux, Raspberry Pi (bookworm and trixie, 32- and 64-bit), macOS and Windows; the manual on GitHub Pages and as a PDF
 - The vscp submodule is replaced by FetchContent of a fixed vscp commit
+- Windows: the WinRT scanner is compiled as C++20 (C++/WinRT coroutines)
