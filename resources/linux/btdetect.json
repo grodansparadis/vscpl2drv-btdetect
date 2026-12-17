@@ -1,0 +1,34 @@
+{
+  "scanner": {
+    "adapter": "hci0",
+    "cycle": 10,
+    "power-on": false
+  },
+  "retry-interval": 30,
+  "log-unknown": true,
+  "report-all": false,
+  "defaults": {
+    "zone": 0,
+    "subzone": 0,
+    "timeout": 60,
+    "rssi-min": -127
+  },
+  "devices": [
+    {
+      "label": "Key tag",
+      "address": "AA:BB:CC:DD:EE:FF",
+      "index": 0,
+      "zone": 1,
+      "subzone": 0
+    }
+  ],
+  "logging": {
+    "file-enable-log": true,
+    "file-log-level": "info",
+    "file-path": "/var/log/vscp/vscpl2drv-btdetect.log",
+    "file-max-size": 5242880,
+    "file-max-files": 7,
+    "console-enable-log": false,
+    "console-log-level": "info"
+  }
+}

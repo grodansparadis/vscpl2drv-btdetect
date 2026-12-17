@@ -1,0 +1,1499 @@
+{
+  "module": {
+    "name": "vscpl2drv-btdetect",
+    "copyright": "(C) Ake Hedman, the VSCP project 2026",
+    "level": 2,
+    "model": "A",
+    "version": "26.12.0",
+    "changed": "2026-12-17",
+    "buffersize": 512,
+    "description": [
+      {
+        "en": "VSCP Level II driver that sends events when Bluetooth LE devices come near and when they leave: key tags, beacons, watches, sensors. The events are configurable; the default is CLASS1.INFORMATION Token activity and Detect. The registers show which listed devices are present."
+      }
+    ],
+    "infourl": [
+      {
+        "en": "https://grodansparadis.github.io/vscpl2drv-btdetect"
+      }
+    ],
+    "manufacturer": {
+      "name": "the VSCP project",
+      "address": {
+        "street": "Brattbergavägen 17",
+        "city": "Los",
+        "town": "",
+        "region": "",
+        "postcode": "82770",
+        "state": "",
+        "country": "Sweden"
+      },
+      "telephone": [],
+      "email": [
+        {
+          "address": "info@vscp.org",
+          "description": [
+            {
+              "en": "General email"
+            }
+          ]
+        }
+      ],
+      "web": [
+        {
+          "address": "https://www.vscp.org",
+          "description": [
+            {
+              "en": "VSCP"
+            }
+          ]
+        }
+      ]
+    },
+    "boot": {
+      "algorithm": 0,
+      "blocksize": 0,
+      "blockcount": 0
+    },
+    "files": [
+      {
+        "picture": []
+      },
+      {
+        "video": []
+      },
+      {
+        "manual": [
+          {
+            "name": "Manual",
+            "path": "https://grodansparadis.github.io/vscpl2drv-btdetect",
+            "format": "html",
+            "language": "en",
+            "date": "2026-12-17",
+            "description": [
+              {
+                "en": "Documentation"
+              }
+            ]
+          },
+          {
+            "name": "Manual (PDF)",
+            "path": "https://github.com/grodansparadis/vscpl2drv-btdetect/releases/download/docs-latest/vscpl2drv-btdetect.pdf",
+            "format": "pdf",
+            "language": "en",
+            "date": "2026-12-17",
+            "description": [
+              {
+                "en": "The whole manual as a PDF"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "registers": [
+      {
+        "name": "Status",
+        "page": 0,
+        "offset": 0,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Bit 0: scanning. Bit 1: report-all. Bit 7: scanning failed (no adapter, Bluetooth off) and the driver waits to try again."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Present",
+        "page": 0,
+        "offset": 1,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Number of devices present (listed devices, and others with report-all)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Listed",
+        "page": 0,
+        "offset": 2,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Number of listed devices (\"devices\" in the configuration)."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Nickname",
+        "page": 0,
+        "offset": 3,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Nickname for Level I register access."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 0 present",
+        "page": 0,
+        "offset": 4096,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 0 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 0 RSSI",
+        "page": 0,
+        "offset": 4352,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 0: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 1 present",
+        "page": 0,
+        "offset": 4097,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 1 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 1 RSSI",
+        "page": 0,
+        "offset": 4353,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 1: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 2 present",
+        "page": 0,
+        "offset": 4098,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 2 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 2 RSSI",
+        "page": 0,
+        "offset": 4354,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 2: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 3 present",
+        "page": 0,
+        "offset": 4099,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 3 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 3 RSSI",
+        "page": 0,
+        "offset": 4355,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 3: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 4 present",
+        "page": 0,
+        "offset": 4100,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 4 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 4 RSSI",
+        "page": 0,
+        "offset": 4356,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 4: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 5 present",
+        "page": 0,
+        "offset": 4101,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 5 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 5 RSSI",
+        "page": 0,
+        "offset": 4357,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 5: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 6 present",
+        "page": 0,
+        "offset": 4102,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 6 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 6 RSSI",
+        "page": 0,
+        "offset": 4358,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 6: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 7 present",
+        "page": 0,
+        "offset": 4103,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 7 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 7 RSSI",
+        "page": 0,
+        "offset": 4359,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 7: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 8 present",
+        "page": 0,
+        "offset": 4104,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 8 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 8 RSSI",
+        "page": 0,
+        "offset": 4360,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 8: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 9 present",
+        "page": 0,
+        "offset": 4105,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 9 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 9 RSSI",
+        "page": 0,
+        "offset": 4361,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 9: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 10 present",
+        "page": 0,
+        "offset": 4106,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 10 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 10 RSSI",
+        "page": 0,
+        "offset": 4362,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 10: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 11 present",
+        "page": 0,
+        "offset": 4107,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 11 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 11 RSSI",
+        "page": 0,
+        "offset": 4363,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 11: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 12 present",
+        "page": 0,
+        "offset": 4108,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 12 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 12 RSSI",
+        "page": 0,
+        "offset": 4364,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 12: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 13 present",
+        "page": 0,
+        "offset": 4109,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 13 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 13 RSSI",
+        "page": 0,
+        "offset": 4365,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 13: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 14 present",
+        "page": 0,
+        "offset": 4110,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 14 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 14 RSSI",
+        "page": 0,
+        "offset": 4366,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 14: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 15 present",
+        "page": 0,
+        "offset": 4111,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "1 if listed device 15 is present, 0 if not."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 15 RSSI",
+        "page": 0,
+        "offset": 4367,
+        "span": 1,
+        "width": 8,
+        "access": "r",
+        "type": "std",
+        "default": "0",
+        "min": 0,
+        "max": 255,
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Listed device 15: signal strength (dBm, signed) when it was last heard of."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      }
+    ],
+    "remotevars": [
+      {
+        "name": "Advertisements",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Advertisements received since the driver started."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 0 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4608,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 0 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 1 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4612,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 1 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 2 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4616,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 2 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 3 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4620,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 3 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 4 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4624,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 4 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 5 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4628,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 5 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 6 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4632,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 6 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 7 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4636,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 7 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 8 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4640,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 8 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 9 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4644,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 9 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 10 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4648,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 10 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 11 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4652,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 11 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 12 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4656,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 12 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 13 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4660,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 13 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 14 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4664,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 14 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      },
+      {
+        "name": "Device 15 last seen",
+        "type": "uint32_t",
+        "default": "0",
+        "page": 0,
+        "offset": 4668,
+        "access": "r",
+        "fgcolor": "0x0",
+        "bgcolor": "0xF0F0F0",
+        "description": [
+          {
+            "en": "Seconds since listed device 15 was last heard of; 0xFFFFFFFF never."
+          }
+        ],
+        "infourl": [
+          {
+            "en": "https://grodansparadis.github.io/vscpl2drv-btdetect/#/registers"
+          }
+        ]
+      }
+    ],
+    "dmatrix": {
+      "level": 2,
+      "start-page": 0,
+      "start-offset": 0,
+      "rowcount": 0,
+      "rowsize": 0,
+      "action": []
+    },
+    "events": [
+      {
+        "name": "Token activity (touched)",
+        "class": 20,
+        "type": 37,
+        "priority": 3,
+        "dir": "out",
+        "description": [
+          {
+            "en": "CLASS1.INFORMATION, Type=37, the default arrival event: token type 18 (Bluetooth device, 48 bits), event code 1 (touched), the address in two frames."
+          }
+        ],
+        "data": [
+          {
+            "name": "code",
+            "offset": 0,
+            "description": [
+              {
+                "en": "Bits 0-1: event code. Bits 2-7: 18, Bluetooth."
+              }
+            ]
+          },
+          {
+            "name": "zone",
+            "offset": 1,
+            "description": [
+              {
+                "en": "Zone of the device."
+              }
+            ]
+          },
+          {
+            "name": "subzone",
+            "offset": 2,
+            "description": [
+              {
+                "en": "Subzone of the device."
+              }
+            ]
+          },
+          {
+            "name": "frame",
+            "offset": 3,
+            "description": [
+              {
+                "en": "Frame: 0 (address bytes 0-3), 1 (bytes 4-5)."
+              }
+            ]
+          },
+          {
+            "name": "token",
+            "offset": 4,
+            "description": [
+              {
+                "en": "Address bytes."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Token activity (released)",
+        "class": 20,
+        "type": 37,
+        "priority": 3,
+        "dir": "out",
+        "description": [
+          {
+            "en": "CLASS1.INFORMATION, Type=37, the default leave event: token type 18 (Bluetooth device, 48 bits), event code 2 (released), the address in two frames."
+          }
+        ],
+        "data": [
+          {
+            "name": "code",
+            "offset": 0,
+            "description": [
+              {
+                "en": "Bits 0-1: event code. Bits 2-7: 18, Bluetooth."
+              }
+            ]
+          },
+          {
+            "name": "zone",
+            "offset": 1,
+            "description": [
+              {
+                "en": "Zone of the device."
+              }
+            ]
+          },
+          {
+            "name": "subzone",
+            "offset": 2,
+            "description": [
+              {
+                "en": "Subzone of the device."
+              }
+            ]
+          },
+          {
+            "name": "frame",
+            "offset": 3,
+            "description": [
+              {
+                "en": "Frame: 0 (address bytes 0-3), 1 (bytes 4-5)."
+              }
+            ]
+          },
+          {
+            "name": "token",
+            "offset": 4,
+            "description": [
+              {
+                "en": "Address bytes."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Detect",
+        "class": 20,
+        "type": 49,
+        "priority": 3,
+        "dir": "out",
+        "description": [
+          {
+            "en": "CLASS1.INFORMATION, Type=49, the default arrival event."
+          }
+        ],
+        "data": [
+          {
+            "name": "index",
+            "offset": 0,
+            "description": [
+              {
+                "en": "Index of the device."
+              }
+            ]
+          },
+          {
+            "name": "zone",
+            "offset": 1,
+            "description": [
+              {
+                "en": "Zone of the device."
+              }
+            ]
+          },
+          {
+            "name": "subzone",
+            "offset": 2,
+            "description": [
+              {
+                "en": "Subzone of the device."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Read register",
+        "class": 1024,
+        "type": 1,
+        "priority": 3,
+        "dir": "in",
+        "description": [
+          {
+            "en": "CLASS2.PROTOCOL, Type=1. Reads up to 508 registers."
+          }
+        ],
+        "data": []
+      },
+      {
+        "name": "Read/write response",
+        "class": 1024,
+        "type": 3,
+        "priority": 3,
+        "dir": "out",
+        "description": [
+          {
+            "en": "CLASS2.PROTOCOL, Type=3. Answer to a Level II register read or write."
+          }
+        ],
+        "data": []
+      }
+    ],
+    "alarm": []
+  }
+}

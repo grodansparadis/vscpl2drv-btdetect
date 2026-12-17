@@ -7,9 +7,12 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
-- The vscp submodule (vscp) points to the latest vscp master (d75d4f5c6)
-- Added submodule (2f73948)
-- Transfered from main repository (3752f5b)
-- Initial commit (5c767f4)
+The driver is rewritten for Bluetooth LE. The old Windows-only driver for classic Bluetooth (wxWidgets) is gone.
 
-No release has been tagged yet.
+- Scans for Bluetooth LE advertisements on Linux (BlueZ over D-Bus), Windows (WinRT advertisement watcher) and macOS (CoreBluetooth), with only what each system has
+- Watches devices by address or advertised name (* and ?), each with index, zone, subzone, timeout, RSSI limit and GUID from address; report-all for every device
+- Configurable events when a device comes and when it leaves, with data tokens ({{zone}}, {{rssi}}, {{address[0]}}, {{name}}, ...). The default is CLASS1.INFORMATION Token activity (token type 18, Bluetooth) and Detect
+- Registers with the presence, RSSI and last-heard time of each device; Level II and Level I register access; an MDF
+- Linux: discovery is restarted every cycle so devices with a steady signal are heard again; service and manufacturer data count as advertisements (BTHome sensors); adapters without LE are reported
+- JSON configuration, CMake build, packages for Linux, Raspberry Pi (bookworm and trixie, 32- and 64-bit), macOS and Windows; the manual on GitHub Pages and as a PDF
+- The vscp submodule is replaced by FetchContent of a fixed vscp commit

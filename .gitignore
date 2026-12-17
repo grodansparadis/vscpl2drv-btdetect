@@ -1,3 +1,8 @@
+config.h
+config.log
+config.status
+build/
+
 # Prerequisites
 *.d
 
@@ -30,3 +35,18 @@
 *.exe
 *.out
 *.app
+linux/test
+
+
+# Dist folder
+dist/
+
+
+#Ignore vscode AI rules
+.github/instructions/codacy.instructions.md
+
+# Codacy tooling
+.codacy/
+
+# The PDF manual made by docs/tools/make-pdf.mjs
+docs/*.pdf
