@@ -219,8 +219,10 @@ add_library(vscpl2drv-btdetect SHARED
 # The Bluetooth scanner of the platform
 if(WIN32)
     target_sources(vscpl2drv-btdetect PRIVATE ${CMAKE_SOURCE_DIR}/src/scanner-winrt.cpp)
+    # C++/WinRT needs C++20 coroutines (with C++17 it falls back to the
+    # experimental ones, which newer MSVC refuses)
     set_source_files_properties(${CMAKE_SOURCE_DIR}/src/scanner-winrt.cpp PROPERTIES
-        COMPILE_OPTIONS "/bigobj;/permissive-;/Zc:__cplusplus")
+        COMPILE_OPTIONS "/std:c++20;/bigobj;/permissive-;/Zc:__cplusplus")
 elseif(APPLE)
     target_sources(vscpl2drv-btdetect PRIVATE ${CMAKE_SOURCE_DIR}/src/scanner-corebluetooth.mm)
     set_source_files_properties(${CMAKE_SOURCE_DIR}/src/scanner-corebluetooth.mm PROPERTIES
