@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
 - Manual: new page Good to know (adapters without LE, Bluetooth access, random addresses, advertising intervals, why the driver has its own scanners, what is tested), with links from the other pages
 
 ## v26.12.2 - 2026-12-17
