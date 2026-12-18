@@ -97,6 +97,8 @@ cmake -S . -B build -A x64 `
 cmake --build build --config Release
 ```
 
+The Bluetooth scanner for Windows (`src/scanner-winrt.cpp`) uses C++/WinRT, which needs C++20 coroutines, so CMake compiles that one file with `/std:c++20`; the rest is C++17. Newer Visual Studio versions refuse the older coroutines C++/WinRT would use with C++17 (error STL1011). See also [How the driver scans](./notes.md#how-the-driver-scans).
+
 The driver is `build\Release\vscpl2drv-btdetect.dll`. vcpkg copies the DLLs it needs next to it, and they must stay together.
 
 * To make a zip archive with the driver, its DLLs, the license and a sample configuration, run `cpack --config build/CPackConfig.cmake -G ZIP -C Release`.

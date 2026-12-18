@@ -45,7 +45,7 @@ sudo usermod -aG bluetooth vscp
 sudo systemctl restart vscpd
 ```
 
-The Bluetooth adapter must be on, and must have Bluetooth LE (Bluetooth 4.0 or newer). Check with `bluetoothctl show`: the adapter is `Powered: yes`, and `Roles` lists `central`. The built-in Bluetooth of the Raspberry Pi 3, 4, 5 and Zero 2 W has LE. Old USB dongles for Bluetooth 2 or 3 do not, and the driver says so in its log. With `"power-on": true` in the `scanner` block, the driver turns the adapter on itself.
+The Bluetooth adapter must be on, and must have Bluetooth LE (Bluetooth 4.0 or newer). Check with `bluetoothctl show`: the adapter is `Powered: yes`, and `Roles` lists `central`. The built-in Bluetooth of the Raspberry Pi 3, 4, 5 and Zero 2 W has LE. Old USB dongles for Bluetooth 2 or 3 do not, and the driver says so in its log. With `"power-on": true` in the `scanner` block, the driver turns the adapter on itself. [Good to know](./notes.md#the-adapter-must-have-bluetooth-le) shows how to find an adapter with LE when there are two.
 
 ## macOS
 
@@ -57,7 +57,7 @@ sudo mkdir -p /var/lib/vscp/drivers/level2
 sudo tar -xzf vscpl2drv-btdetect_<version>_Darwin-arm64.tar.gz -C /
 ```
 
-macOS asks before a program may use Bluetooth. Allow it for the program that runs the daemon (or for the Terminal, when the daemon is started from it) in *System Settings, Privacy & Security, Bluetooth*. Without that the driver logs "no Bluetooth access".
+macOS asks before a program may use Bluetooth. Allow it for the program that runs the daemon (or for the Terminal, when the daemon is started from it) in *System Settings, Privacy & Security, Bluetooth*. Without that the driver logs "no Bluetooth access". See [Good to know](./notes.md#the-daemon-needs-bluetooth-access).
 
 ## Windows
 

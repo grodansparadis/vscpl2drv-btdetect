@@ -27,6 +27,8 @@ The driver replaces the old Windows-only vscpl2drv-btdetect for classic Bluetoot
 
 ## Documentation
 
+Read [Good to know](https://grodansparadis.github.io/vscpl2drv-btdetect/#/notes) first: the adapter must have Bluetooth LE, the daemon needs Bluetooth access, phones change their address, and some devices advertise seldom.
+
 * **The manual:** <https://grodansparadis.github.io/vscpl2drv-btdetect>
 * **As a PDF:** [vscpl2drv-btdetect.pdf](https://github.com/grodansparadis/vscpl2drv-btdetect/releases/download/docs-latest/vscpl2drv-btdetect.pdf). Every release also has the PDF of its own version.
 * **Man page:** `man vscpl2drv-btdetect`

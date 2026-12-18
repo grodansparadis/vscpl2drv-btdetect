@@ -33,7 +33,7 @@ Start the driver with no devices. With `log-unknown` (on by default) the log get
 
 Take the address, or the name, of your device from there. To tell which line is your device, take it close to the computer (the RSSI goes up, to -40 dBm or so), or take its battery out and in. `bluetoothctl scan le` on Linux shows the same.
 
-**Random addresses.** Phones, and many watches and earbuds, use *random* Bluetooth addresses that change every few minutes, for privacy. Such a device can not be watched by its address. Watch it by its name if it advertises one. Key tags, beacons, sensors, buttons and most fitness bands keep their address.
+**Random addresses.** Phones, and many watches and earbuds, use *random* Bluetooth addresses that change every few minutes, for privacy. Such a device can not be watched by its address. Watch it by its name if it advertises one. Key tags, beacons, sensors, buttons and most fitness bands keep their address. [Good to know](./notes.md#phones-change-their-address) tells how to see which kind of address a device has.
 
 ## devices
 
@@ -46,7 +46,7 @@ The list of devices to watch. Each device is an object with these keys. All but 
 | **label** | the address or name | A name for the log. |
 | **index** | `0` | Byte `{{index}}` of the events, such as byte 0 of *Detect*. |
 | **zone**, **subzone** | `0`, `0` | `{{zone}}` and `{{subzone}}` of the events. |
-| **timeout** | `60` | Seconds without an advertisement before the device has left. It must be longer than the time between two advertisements of the device: a few seconds for key tags and beacons, up to a minute for some sensors and buttons. A short timeout gives a quick leave event; a long one does not send a leave when a few advertisements are lost. |
+| **timeout** | `60` | Seconds without an advertisement before the device has left. It must be longer than the time between two advertisements of the device: a few seconds for key tags and beacons, up to a minute for some sensors and buttons. A short timeout gives a quick leave event; a long one does not send a leave when a few advertisements are lost. See [Good to know](./notes.md#some-devices-advertise-seldom). |
 | **rssi-min** | `-127` | Advertisements weaker than this (in dBm) are ignored: the device has to be nearer. About -60 dBm is a few metres, -90 dBm far away or behind walls. A device that moves away until it is weaker than this leaves after its timeout. |
 | **guid-from-address** | `false` | The events get the driver's GUID with the device address in its last six bytes (10-15), so each device has a GUID of its own. |
 | **detect-events** | see [Events](./events.md) | The events sent when the device comes. |

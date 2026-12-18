@@ -5,6 +5,7 @@
 * [Events](./events.md)
 * [Registers](./registers.md)
 * [Use the driver](./using.md)
+* [Good to know](./notes.md)
 * [Document history](./history.md)
 * [Whole manual (print)](print.md)
 * [Manual as PDF](https://github.com/grodansparadis/vscpl2drv-btdetect/releases/download/docs-latest/vscpl2drv-btdetect.pdf)

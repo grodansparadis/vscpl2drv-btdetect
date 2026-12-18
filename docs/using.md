@@ -55,6 +55,8 @@ See [Registers](./registers.md).
 
 ## When nothing comes
 
+[Good to know](./notes.md) explains the most common causes in more detail.
+
 * Look in the driver's log. A device that is not watched is logged once (`Not watched: ...`), with its address and RSSI. If the log has none, no advertisements are heard.
 * "has no Bluetooth LE": the adapter is too old. Use another (`"adapter": "hci1"`), or a Bluetooth 4.0 or newer dongle.
 * "is off": turn it on with `bluetoothctl power on`, or set `"power-on": true`.

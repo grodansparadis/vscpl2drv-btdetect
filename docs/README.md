@@ -26,6 +26,8 @@ It scans with what each system has:
 
 The driver replaces the old Windows-only vscpl2drv-btdetect for classic Bluetooth.
 
+Before you start, read [Good to know](./notes.md): the adapter must have Bluetooth LE, the daemon needs Bluetooth access, phones change their address, and some devices advertise seldom.
+
 * The source is [on GitHub](https://github.com/grodansparadis/vscpl2drv-btdetect).
 * The manual is [here](https://grodansparadis.github.io/vscpl2drv-btdetect), and as [a PDF](https://github.com/grodansparadis/vscpl2drv-btdetect/releases/download/docs-latest/vscpl2drv-btdetect.pdf).
 * The module description file (MDF) is [mdf/vscpl2drv-btdetect.json](https://github.com/grodansparadis/vscpl2drv-btdetect/blob/master/mdf/vscpl2drv-btdetect.json).
