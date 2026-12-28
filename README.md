@@ -10,6 +10,8 @@
 
 <img src="./logo.png" width="100">
 
+**Documentation:** <https://grodansparadis.github.io/vscpl2drv-btdetect/>
+
 * **Available for**: Linux (also Raspberry Pi, 32- and 64-bit), Windows, macOS
 * **Driver Linux**: libvscpl2drv-btdetect.so
 * **Driver Windows**: vscpl2drv-btdetect.dll
