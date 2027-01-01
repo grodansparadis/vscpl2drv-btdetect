@@ -69,4 +69,4 @@ See [Configure the driver](https://grodansparadis.github.io/vscpl2drv-btdetect/#
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Copyright (C) 2000-2026 Ake Hedman, the VSCP project.
+MIT, see [LICENSE](LICENSE). Copyright (C) 2000-2027 Ake Hedman, the VSCP project.
